@@ -1,0 +1,18 @@
+{
+  "provider": "AWS", "region": "us-east-1", "currency": "USD", "asOf": "2026-12-08", "hoursPerMonth": 730,
+  "compute": {
+    "t3.micro":  { "label": "t3.micro (2 vCPU, 1 GiB)",  "onDemand": 0.0104, "reserved1yr": 0.0065, "freeTier": true },
+    "t3.small":  { "label": "t3.small (2 vCPU, 2 GiB)",  "onDemand": 0.0208, "reserved1yr": 0.0130 },
+    "t3.medium": { "label": "t3.medium (2 vCPU, 4 GiB)", "onDemand": 0.0416, "reserved1yr": 0.0261 },
+    "m5.large":  { "label": "m5.large (2 vCPU, 8 GiB)",  "onDemand": 0.0960, "reserved1yr": 0.0600 }
+  },
+  "database": {
+    "db.t3.micro":  { "label": "db.t3.micro MySQL",  "onDemand": 0.017, "freeTier": true },
+    "db.t3.small":  { "label": "db.t3.small MySQL",  "onDemand": 0.034 },
+    "db.t3.medium": { "label": "db.t3.medium MySQL", "onDemand": 0.068 }
+  },
+  "storage": { "s3PerGB": 0.023, "dbPerGB": 0.115 },
+  "egress": { "perGB": 0.09 },
+  "lambda": { "perMillionRequests": 0.20, "perGBSecond": 0.0000166667 },
+  "freeTier": { "computeHours": 750, "dbHours": 750, "dbStorageGB": 20, "s3GB": 5, "egressGB": 100, "lambdaRequests": 1000000, "lambdaGBSeconds": 400000 }
+}

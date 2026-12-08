@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Cost Estimator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Cloud Cost Estimator</h1><p>Estimate a monthly AWS bill and compare servers with serverless.</p></header>
+<main>
+<form id="form">
+  <h2>Servers</h2>
+  <label>Server type <select name="instance"></select></label>
+  <label>Number of servers <input name="servers" type="number" min="0" value="2"></label>
+  <label>Hours per server per month <input name="hours" type="number" min="0" max="744" value="730"></label>
+  <h2>Database and storage</h2>
+  <label>Database type <select name="dbInstance"></select></label>
+  <label>Number of databases <input name="databases" type="number" min="0" value="1"></label>
+  <label>Storage per database (GB) <input name="dbStorageGB" type="number" min="0" value="20"></label>
+  <label>File storage, S3 (GB) <input name="storageGB" type="number" min="0" value="100"></label>
+  <label>Data sent to internet (GB) <input name="egressGB" type="number" min="0" value="200"></label>
+  <h2>Serverless alternative</h2>
+  <label>Requests per month <input name="requests" type="number" min="0" value="3000000"></label>
+  <label>Average run time (ms) <input name="durationMs" type="number" min="0" value="200"></label>
+  <label>Memory (MB) <input name="memoryMB" type="number" min="128" value="512"></label>
+  <h2>Budget</h2>
+  <label>Monthly budget (USD) <input name="budget" type="number" min="0" value="60"></label>
+  <label class="check"><input name="freeTier" type="checkbox" checked> Apply 12-month free tier</label>
+</form>
+<section id="results" aria-live="polite">
+  <div class="total"><span>Estimated monthly cost (on-demand)</span><strong id="total">-</strong></div>
+  <h2>Where the money goes</h2><table id="lines"></table>
+  <h2>Compare your options</h2><table id="compare"></table>
+  <h2>Budget alerts and advice</h2><ul id="advice"></ul>
+  <button id="download" type="button">Download report</button>
+</section>
+</main>
+<footer id="foot"></footer>
+<script src="estimator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
